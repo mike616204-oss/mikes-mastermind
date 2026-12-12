@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mastermind Online</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%23e5484d%22/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <!-- Home -->
+    <section id="home" class="panel">
+      <h1>Mastermind</h1>
+      <p class="lead">Crack your friend's four-peg code before you run out of guesses. Swap roles every round.</p>
+      <button id="createBtn" class="btn primary">Create game</button>
+      <div class="or">or join a friend</div>
+      <div class="join-row">
+        <input id="codeInput" maxlength="4" placeholder="Room code" autocomplete="off" autocapitalize="characters" aria-label="Room code">
+        <button id="joinBtn" class="btn">Join</button>
+      </div>
+      <p id="homeError" class="error" role="alert"></p>
+    </section>
+
+    <!-- Game -->
+    <section id="game" class="panel hidden">
+      <header class="topbar">
+        <div class="score" id="score0"></div>
+        <div class="round" id="roundLabel"></div>
+        <div class="score" id="score1"></div>
+      </header>
+
+      <div id="share" class="share hidden">
+        <div>Room code <strong id="roomCode"></strong></div>
+        <button id="copyBtn" class="btn small">Copy invite link</button>
+      </div>
+
+      <p id="banner" class="banner hidden" role="status"></p>
+      <p id="message" class="message" role="status"></p>
+
+      <div id="secretRow" class="secret hidden">
+        <span id="secretLabel"></span>
+        <div id="secretPegs" class="pegs"></div>
+      </div>
+
+      <div id="board" class="board" aria-label="Guess history"></div>
+
+      <div id="controls" class="controls hidden">
+        <div id="draft" class="pegs draft" aria-label="Current selection"></div>
+        <div id="palette" class="pegs palette" aria-label="Color palette"></div>
+        <div class="actions">
+          <button id="undoBtn" class="btn small">Undo</button>
+          <button id="clearBtn" class="btn small">Clear</button>
+          <button id="submitBtn" class="btn primary" disabled>Submit guess</button>
+        </div>
+      </div>
+
+      <button id="nextBtn" class="btn primary hidden">Start next round</button>
+    </section>
+
+    <div id="toast" class="toast hidden" role="alert"></div>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
